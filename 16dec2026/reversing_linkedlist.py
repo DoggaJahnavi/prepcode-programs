@@ -1,6 +1,6 @@
 class Listnode:
     def __init__(self,val=0,next=None):
-        self,val=val
+        self.val=val
         self.next=next
 def reverse_list(head):
     if head is None or head.next is None:
@@ -9,6 +9,14 @@ def reverse_list(head):
     head.next.next=head
     head.next=None
     return newHead
-head=listnode(1)
-head.next.next=head
-
+head=Listnode(1)
+head.next=Listnode(2)
+head.next.next=Listnode(3)
+head.next.next.next=Listnode(4)
+head.next.next.next.next=Listnode(5)
+head=reverse_list(head)
+temp=head
+while temp:
+    print(temp.val,end="->")
+    temp=temp.next
+print("None")
